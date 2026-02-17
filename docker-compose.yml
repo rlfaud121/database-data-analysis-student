@@ -14,18 +14,17 @@ services:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
-
+      - ./mysql/init.d/01_grants.sql:/docker-entrypoint-initdb.d/01_grants.sql
+      - ./mysql/01_car/schema_with_data.sql:/docker-entrypoint-initdb.d/02_classicmodels.sql
+      - ./mysql/02_product_review/schema_with_data.sql:/docker-entrypoint-initdb.d/03_mydata.sql
 
   python:
     build: ./python
     ports:
       - "8888:8888"
-      - "8501:8501"
     volumes:
       - ./notebooks:/workspace/notebooks
       - ./data:/workspace/data
-      - ./streamlit_apps:/workspace/streamlit_apps
     environment:
       - MYSQL_HOST=mysql
       - MYSQL_USER=user

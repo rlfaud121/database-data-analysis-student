@@ -9,6 +9,6 @@ RUN apt-get update && apt-get install -y fonts-nanum && rm -rf /var/lib/apt/list
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-EXPOSE 8888 8501
+EXPOSE 8888
 
 CMD ["jupyter", "lab", "--ip=0.0.0.0", "--allow-root", "--no-browser", "--NotebookApp.token=''"]
